@@ -1,0 +1,237 @@
+:root {
+    --bg: #f5fbf2;
+    --card: #ffffff;
+    --card-2: #eef8ea;
+    --primary: #4b8b3b;
+    --primary-dark: #2f6a2f;
+    --accent: #f6c85f;
+    --text: #203321;
+    --muted: #6d7f6e;
+    --error: #b3261e;
+    --border: #cfe3c7;
+    --shadow: 0 20px 50px rgba(77, 125, 67, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Quicksand', sans-serif;
+    color: var(--text);
+    background:
+radial-gradient(circle at top left, #dff3d5 0%, transparent 28%),
+radial-gradient(circle at bottom right, #d7f0df 0%, transparent 24%),
+linear-gradient(180deg, #f7fcf4 0%, #edf8ea 100%);
+    min-height: 100vh;
+}
+
+.wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+}
+
+.card {
+    width: 100%;
+    max-width: 760px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+    padding: 32px;
+    backdrop-filter: blur(8px);
+}
+
+h1 {
+    margin: 0 0 8px;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.3rem;
+    color: var(--primary-dark);
+}
+
+.subtitle {
+    margin: 0 0 28px;
+    color: var(--muted);
+}
+
+.grid {
+    display: grid;
+    gap: 18px;
+}
+
+.field label,
+.section-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+    margin-top: 13px;
+}
+
+.required {
+    color: var(--error);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    background: #fbfef9;
+    color: var(--text);
+    outline: none;
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(75, 139, 59, 0.12);
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.error-input {
+    border-color: var(--error) !important;
+    background: #fff7f7 !important;
+}
+
+.error-text {
+    margin-top: 7px;
+    color: var(--error);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.stars-box {
+    background: linear-gradient(180deg, #f9fff5 0%, #eef9e8 100%);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 18px;
+}
+
+.stars {
+    display: inline-flex;
+    gap: 2px;
+    user-select: none;
+    flex-wrap: wrap;
+}
+
+.star {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.star::before {
+    content: '☆';
+    position: absolute;
+    inset: 0;
+    font-size: 38px;
+    line-height: 38px;
+    color: #b8c7b5;
+}
+
+.star-fill {
+    position: absolute;
+    inset: 0;
+    width: 0%;
+    overflow: hidden;
+}
+
+.star-fill::before {
+    content: '★';
+    position: absolute;
+    inset: 0;
+    font-size: 38px;
+    line-height: 38px;
+    color: var(--accent);
+    text-shadow: 0 2px 10px rgba(246, 200, 95, 0.45);
+}
+
+.rating-row {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.rating-pill {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: #edf7e7;
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+.conditional {
+    margin-top: 8px;
+    padding: 18px;
+    border-radius: 20px;
+    background: var(--card-2);
+    border: 1px dashed #b7d7a8;
+}
+
+.hidden {
+    display: none;
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-top: 6px;
+}
+
+.submit-btn {
+    margin-top: 10px;
+    border: none;
+    border-radius: 999px;
+    padding: 15px 24px;
+    background: linear-gradient(135deg, #69a84f 0%, #4b8b3b 100%);
+    color: white;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(75, 139, 59, 0.22);
+}
+
+.submit-btn:hover {
+    background: linear-gradient(135deg, #5b9e45 0%, #3f7b31 100%);
+}
+
+.flower {
+    font-size: 1.2rem;
+    margin-right: 8px;
+}
+
+@media (max-width: 640px) {
+    .card {
+padding: 22px;
+    }
+
+    h1 {
+font-size: 1.8rem;
+    }
+
+    .star {
+width: 34px;
+height: 34px;
+    }
+
+    .star::before,
+    .star-fill::before {
+font-size: 34px;
+line-height: 34px;
+    }
+}
